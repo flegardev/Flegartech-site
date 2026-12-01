@@ -550,7 +550,7 @@ export const projects: Project[] = [
     status: "MVP",
     featured: true,
     githubUrl: "https://github.com/flegardev/Borza",
-    demoUrl: "https://borza-kappa.vercel.app",
+    demoUrl: "https://borza-pi.vercel.app",
     accent: "from-[#d7d2ca] to-[#3b82f6]",
     metric: "Fintech Academy",
     screenshots: [
