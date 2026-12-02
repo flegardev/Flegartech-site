@@ -12,7 +12,7 @@ export const selectedWork: SelectedWork[] = [
     repository: "https://github.com/flegardev/Recepti",
     image: "/projects/recepti/audited-preview.webp", imageAlt: "Nana’s Recipes public kitchen demo, captured from the live application",
     demo: "https://recepti-rho.vercel.app/preview", demoLabel: "Try the kitchen demo",
-    status: "Public demo · owner access verified", verification: "Verified on 13 October 2026: public sample, production Google owner sign-in, persisted recipe browsing, database/RLS and private-storage diagnostics. Record creation/editing and cross-owner isolation have not been reverified. The maintenance PR remains draft pending an unpatched development dependency advisory.",
+    status: "Public demo · owner access verified", verification: "Verified on 2 December 2026: live pantry matching and temporary shopping list, Google owner sign-in, saved recipe browsing, and owner diagnostics for database access, row-level security, and private storage. Production writes and multi-account behavior still need verification.",
     problem: "Recipes, pantry ingredients and shopping lists usually live in separate places. A household needs a shared workflow without publishing its private cookbook.",
     solution: "A Next.js application connects recipe browsing, ingredient matching, serving scaling and cooking steps. The public preview uses sample data and temporary browser state; the private product uses Supabase Auth and PostgreSQL.",
     decisions: ["Keep the public demo isolated from private household records.", "Enforce ownership in PostgreSQL policies and transactional RPCs, in addition to application checks.", "Use a mobile cooking view and a privacy-conscious offline fallback."],

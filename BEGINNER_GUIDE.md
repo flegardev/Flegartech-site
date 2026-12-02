@@ -15,7 +15,7 @@ NEXT.JS 16 APP ROUTER & METADATA
   │  (OpenGraph Generator, robots.ts, sitemap.ts, manifest.ts)
   ▼
 DATA CATALOG LAYER
-  │  (src/data/projects.ts - Project Catalog, src/data/site.ts - Agency Metadata)
+  │  (src/data/selected-work.ts, src/lib/github.ts, src/data/site.ts)
   ▼
 CLIENT UI & COMPONENT LAYER
      (src/components/hero.tsx, projects-browser.tsx, contact.tsx, tech-stack.tsx)
@@ -25,11 +25,11 @@ CLIENT UI & COMPONENT LAYER
 
 ## 🎯 Core Files to Study First (Recommended Learning Order)
 
-1. [`src/data/projects.ts`](file:///C:/Users/tinif/repos/flegartech-site/src/data/projects.ts)
-   - **Why study first**: Shows how to structure strongly typed portfolio project catalogs, tags, screenshots, and live demo links.
-2. [`src/components/projects-browser.tsx`](file:///C:/Users/tinif/repos/flegartech-site/src/components/projects-browser.tsx)
+1. [`src/data/selected-work.ts`](src/data/selected-work.ts)
+   - Defines the featured case studies, project evidence, screenshots, and links.
+2. [`src/components/projects-browser.tsx`](src/components/projects-browser.tsx)
    - **Why study next**: Teaches client-side category filtering, search debouncing, and responsive grid layouts in React 19.
-3. [`src/components/contact.tsx`](file:///C:/Users/tinif/repos/flegartech-site/src/components/contact.tsx)
+3. [`src/components/contact.tsx`](src/components/contact.tsx)
    - **Why study third**: Demonstrates clean contact CTA surfaces and direct interaction points.
 
 ---
