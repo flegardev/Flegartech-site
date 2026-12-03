@@ -12,11 +12,36 @@ export const selectedWork: SelectedWork[] = [
     repository: "https://github.com/flegardev/Recepti",
     image: "/projects/recepti/audited-preview.webp", imageAlt: "Nana’s Recipes public kitchen demo, captured from the live application",
     demo: "https://recepti-rho.vercel.app/preview", demoLabel: "Try the kitchen demo",
-    status: "Public demo · owner access verified", verification: "Verified on 2 December 2026: live pantry matching and temporary shopping list, Google owner sign-in, saved recipe browsing, and owner diagnostics for database access, row-level security, and private storage. Production writes and multi-account behavior still need verification.",
+    status: "Public demo · owner access verified", verification: "The public sample, Google owner sign-in, saved recipe browsing and owner diagnostics passed on 2 December 2026. A disposable Supabase suite verified shared-household writes and outsider denial. Hosted write isolation and recovery still require a staging rehearsal.",
     problem: "Recipes, pantry ingredients and shopping lists usually live in separate places. A household needs a shared workflow without publishing its private cookbook.",
     solution: "A Next.js application connects recipe browsing, ingredient matching, serving scaling and cooking steps. The public preview uses sample data and temporary browser state; the private product uses Supabase Auth and PostgreSQL.",
     decisions: ["Keep the public demo isolated from private household records.", "Enforce ownership in PostgreSQL policies and transactional RPCs, in addition to application checks.", "Use a mobile cooking view and a privacy-conscious offline fallback."],
     architecture: ["Next.js interface", "Supabase Auth", "PostgreSQL + RLS", "Private recipe storage"]
+  },
+  {
+    slug: "delohub-si", name: "DeloHubSI", category: "Marketplace software",
+    summary: "A Slovenian job marketplace that connects local job discovery with candidate applications and employer hiring workflows.",
+    stack: ["Vue", "Laravel", "PostgreSQL", "Redis", "Docker"],
+    repository: "https://github.com/flegardev/DeloHubSI",
+    image: "/projects/delohub-si/home-desktop.png", imageAlt: "The DeloHubSI homepage with job search and regional filters",
+    status: "CI verified · staging rehearsal pending",
+    verification: "The December post-merge run passed the repository contracts, backend and frontend suites, browser tests, and production image smoke. Hosted worker, mail, private storage and recovery still require a staging rehearsal.",
+    problem: "Candidates need to find jobs using Slovenian regions and municipalities, manage applications, and control access to their resumes. Employers need a workflow for publishing listings and reviewing applicants.",
+    solution: "A Vue frontend uses a Laravel API for regional job search, candidate profiles, job publishing, applicant review and administrator moderation. PostgreSQL holds marketplace records. Queue workers handle background work and the API controls access to the private resume store.",
+    decisions: ["Enforce candidate, employer and administrator permissions in Laravel policies.", "Keep resumes private and scope access to the relevant application.", "Use synthetic accounts and documents in browser tests and isolated release rehearsals.", "Run the production container startup and worker checks in CI before staging."],
+    architecture: ["Vue frontend", "Laravel API + Sanctum", "PostgreSQL + private storage", "Redis + queue worker"]
+  },
+  {
+    slug: "wtfcode", name: "WTFCode", category: "Developer tools",
+    summary: "Evidence-backed repository maps that help developers understand unfamiliar code before changing it.",
+    stack: ["PHP", "Node.js", "Tree-sitter", "PostgreSQL"],
+    repository: "https://github.com/flegardev/WTFCode",
+    image: "/projects/wtfcode/product-overview.webp", imageAlt: "WTFCode repository analysis interface from its version-controlled product screenshot",
+    status: "Container pilot tested · hosted pilot pending", verification: "The December pilot candidate imported public repositories and verified worker processing, account export and deletion in CI. The hosted database is inactive, and hosted controls and residual high and critical image advisories still need review.",
+    problem: "A developer entering an unfamiliar repository needs relationships and evidence, not confident guesses about how the system works.",
+    solution: "A PHP application coordinates bounded static analyzers in isolated PHP and Node processes. Results become dependency graphs, route maps, security review leads and change-impact evidence.",
+    decisions: ["Treat imported repositories as untrusted: do not install dependencies or execute their code.", "Move long scans into durable jobs with lease tokens and bounded retries.", "Keep database credentials and GitHub App keys on the server.", "Use a separately supervised worker; a web request cannot provide a durable queue consumer."],
+    architecture: ["PHP web interface", "PostgreSQL job queue", "Supervised scan worker", "Isolated static analyzers"]
   },
   {
     slug: "borza", name: "Borza Academy", category: "Learning & simulation",
@@ -30,18 +55,6 @@ export const selectedWork: SelectedWork[] = [
     solution: "A multilingual Next.js frontend joins authored curriculum, quizzes, calculators and deterministic practice scenarios. FastAPI owns learner state, with SQLAlchemy and Alembic providing the database boundary.",
     decisions: ["Keep authored learning material in version-controlled content.", "Score process and risk discipline separately from profit and loss.", "Separate public learning/demo flows from authenticated learner records.", "Use database migrations; never create or drop production tables during application startup."],
     architecture: ["Next.js on Vercel", "FastAPI on Render", "SQLAlchemy + Alembic", "Supabase PostgreSQL"]
-  },
-  {
-    slug: "wtfcode", name: "WTFCode", category: "Developer tools",
-    summary: "Evidence-backed repository maps that help developers understand unfamiliar code before changing it.",
-    stack: ["PHP", "Node.js", "Tree-sitter", "PostgreSQL"],
-    repository: "https://github.com/flegardev/WTFCode",
-    image: "/projects/wtfcode/product-overview.webp", imageAlt: "WTFCode repository analysis interface from its version-controlled product screenshot",
-    status: "Public landing · scanning unavailable", verification: "Verified on 14 October 2026: reviewed main is deployed and both public landing URLs return HTTP 200. The health endpoint returns 503 while the database is paused and no hosted queue worker is available. Production repository scanning remains unverified.",
-    problem: "A developer entering an unfamiliar repository needs relationships and evidence, not confident guesses about how the system works.",
-    solution: "A PHP application coordinates bounded static analyzers in isolated PHP and Node processes. Results become dependency graphs, route maps, security review leads and change-impact evidence.",
-    decisions: ["Treat imported repositories as untrusted: do not install dependencies or execute their code.", "Move long scans into durable jobs with lease tokens and bounded retries.", "Keep database credentials and GitHub App keys on the server.", "Use a separately supervised worker; a web request cannot provide a durable queue consumer."],
-    architecture: ["PHP web interface", "PostgreSQL job queue", "Supervised scan worker", "Isolated static analyzers"]
   },
   {
     slug: "drivewise", name: "DriveWise", category: "Typed domain engineering",
