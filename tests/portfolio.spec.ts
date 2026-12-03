@@ -10,7 +10,7 @@ test("search, empty state and category reset work together", async ({ page }) =>
   await expect(page.locator(".catalog-count")).toHaveText("2 projects");
   await expect(page.locator(".catalog-list a")).toHaveCount(2);
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(page.locator(".catalog-list a")).toHaveCount(5);
+  await expect(page.locator(".catalog-list a")).toHaveCount(6);
 });
 
 test("theme persists and mobile navigation closes on Escape", async ({ page }) => {
@@ -44,7 +44,7 @@ for (const width of [320, 390, 768, 1440]) {
   });
 }
 
-for (const slug of ["recepti", "borza", "wtfcode", "drivewise", "pulse"]) {
+for (const slug of ["recepti", "delohub-si", "wtfcode", "borza", "drivewise", "pulse"]) {
   test(`case study ${slug} has source, status and canonical metadata`, async ({ page }) => {
     const response = await page.goto("/work/" + slug);
     expect(response?.status()).toBe(200);
