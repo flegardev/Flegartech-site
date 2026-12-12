@@ -18,12 +18,12 @@ The signature HTML variants and preview rendered with their expected images and 
 
 Lighthouse 13.8.0 and headless Chrome measured the local production server using the standard mobile and desktop presets. Scores are performance, accessibility, best practices and SEO.
 
-| Page | Preset | Performance | Accessibility | Best practices | SEO | LCP | CLS |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| English home | Mobile | 99 | 100 | 100 | 100 | 760 ms | 0.020 |
-| English home | Desktop | 100 | 100 | 100 | 100 | 254 ms | 0.001 |
-| Slovenian case study | Mobile | 99 | 100 | 100 | 100 | 1,735 ms | 0.000 |
-| Slovenian case study | Desktop | 100 | 100 | 100 | 100 | 475 ms | 0.000 |
+| Page | Preset | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| English home | Mobile | 99 | 100 | 100 | 100 | 760 ms | 0.020 | 114 ms |
+| English home | Desktop | 100 | 100 | 100 | 100 | 254 ms | 0.001 | 0 ms |
+| Slovenian case study | Mobile | 99 | 100 | 100 | 100 | 1,735 ms | 0.000 | 78 ms |
+| Slovenian case study | Desktop | 100 | 100 | 100 | 100 | 475 ms | 0.000 | 0 ms |
 
 These are synthetic navigation runs on two representative page templates. Field Core Web Vitals and full assistive-technology conformance are pending.
 
