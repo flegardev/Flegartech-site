@@ -1,23 +1,82 @@
 "use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
-const links = [["Work", "/#work"], ["Approach", "/#approach"], ["About", "/#about"]] as const;
-export function PortfolioNav() {
- const [open, setOpen] = useState(false);
- const navRef = useRef<HTMLElement>(null);
- const triggerRef = useRef<HTMLButtonElement>(null);
- useEffect(() => {
-   if (!open) return;
-   const key = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); triggerRef.current?.focus(); } };
-   const outside = (event: PointerEvent) => { if (!navRef.current?.contains(event.target as Node)) setOpen(false); };
-   document.addEventListener("keydown", key); document.addEventListener("pointerdown", outside);
-   return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", outside); };
- }, [open]);
- return <header className="portfolio-header" ref={navRef}><nav className="shell nav-row" aria-label="Primary navigation">
-   <Link href="/" className="wordmark" aria-label="Tini Flegar home" onClick={() => setOpen(false)}><span className="brand-symbol" aria-hidden="true">f.</span><span>Tini Flegar<span className="brand-caption">Independent developer</span></span></Link>
-   <div className="desktop-nav">{links.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}</div>
-   <div className="nav-actions"><ThemeToggle /><a className="nav-contact" href="mailto:flegardev@gmail.com">Let’s talk <ArrowUpRight size={16} aria-hidden="true" /></a><button type="button" className="menu-toggle" ref={triggerRef} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}>{open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}</button></div>
- </nav>{open ? <nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-nav shell">{links.map(([label, href]) => <Link key={label} href={href} onClick={() => setOpen(false)}>{label}</Link>)}<a href="mailto:flegardev@gmail.com">Contact</a></nav> : null}</header>;
+
+type NavLink = { href: string; label: string };
+type Props = {
+  links: NavLink[];
+  primaryLabel: string;
+  mobileLabel: string;
+  menuLabel: string;
+  themeLabel: string;
+  locale: "en" | "sl";
+  alternate: string;
+  github: string;
+};
+
+export function PortfolioNav({ links, primaryLabel, mobileLabel, menuLabel, themeLabel, locale, alternate, github }: Props) {
+  const disclosure = useRef<HTMLDetailsElement>(null);
+  const trigger = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && disclosure.current?.open) {
+        disclosure.current.open = false;
+        trigger.current?.focus();
+      }
+    };
+    const closeOutside = (event: PointerEvent) => {
+      if (disclosure.current?.open && !disclosure.current.contains(event.target as Node)) {
+        disclosure.current.open = false;
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, []);
+
+  const labels = locale === "en" ? ["Slovenščina", "sl", "SL"] : ["English", "en", "EN"];
+  const githubLink = <a href={github}>GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>;
+
+  return (
+    <>
+      <nav className="desktop-nav" aria-label={primaryLabel}>
+        {links.map(({ href, label }) => <Link href={href} key={href}>{label}</Link>)}
+        {githubLink}
+      </nav>
+      <div className="nav-actions">
+        <a
+          className="locale-link"
+          href={alternate}
+          lang={labels[1]}
+          hrefLang={labels[1]}
+          aria-label={labels[0]}
+          onClick={(event) => {
+            if (location.hash) event.currentTarget.href = alternate + location.hash;
+          }}
+        >{labels[2]}</a>
+        <ThemeToggle label={themeLabel} />
+        <details ref={disclosure} className="mobile-disclosure">
+          <summary className="icon-control" ref={trigger} aria-label={menuLabel}>
+            <Menu className="open-icon" size={21} aria-hidden="true" />
+            <X className="close-icon" size={21} aria-hidden="true" />
+          </summary>
+          <nav className="mobile-nav" aria-label={mobileLabel}>
+            {links.map(({ href, label }) => (
+              <Link href={href} key={href} onClick={() => {
+                if (disclosure.current) disclosure.current.open = false;
+              }}>{label}</Link>
+            ))}
+            {githubLink}
+          </nav>
+        </details>
+      </div>
+    </>
+  );
 }
