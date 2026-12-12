@@ -28,6 +28,8 @@ npm audit --omit=dev --audit-level=high
 
 Playwright starts the production build on localhost port 3105. Set `BASE_URL` to test an already running deployment. Coverage includes both languages, all case studies, seven layout widths, theme persistence, keyboard navigation, accessibility, images and metadata.
 
+The DriveWise and Pulse captures are reproducible with Chromium, the two repository checkouts as siblings of the portfolio, and their npm dependencies installed. Run `npx --yes --package=tsx tsx scripts/capture-components.mjs` from the portfolio root.
+
 ## Brand and deployment
 
 The serif F comes from the original FlegarDev banner. See the [brand guidelines](BRAND_GUIDELINES.md) for asset provenance, typography, and colors. `node scripts/generate-icons.mjs` regenerates marks and icons from the original light banner.

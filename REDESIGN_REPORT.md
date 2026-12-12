@@ -20,3 +20,9 @@ The GitHub section shows the six approved public repositories using a one-day me
 - Browser and data tests, documentation and business signature integration
 
 See the [QA report](QA_REPORT.md) for actual measurements and the [repository improvement report](REPOSITORY_IMPROVEMENT_REPORT.md) for review PRs. The portfolio continues through the review branch and its Vercel preview. Production publication requires explicit approval.
+
+## Delivery
+
+The implemented application is available from the [portfolio review PR](https://github.com/flegardev/Flegartech-site/pull/8) and the [protected Vercel preview](https://flegardev-portfolio-4nfo9662p-flegar-dev.vercel.app/). The original production snapshot is `cf2b002`. Vercel served the business email asset from the preview; the public production logo address becomes available with the approved release.
+
+The business signature files were updated in the adjacent `email-signatures` folder. A local copy of the pre-redesign business files is available in `signature-baseline`. The personal signature files were kept separate.
