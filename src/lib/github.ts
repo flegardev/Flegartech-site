@@ -37,6 +37,14 @@ export type RepositoryResult = {
   username: string;
 };
 
+// Retired portfolio projects stay excluded even before their GitHub archive state changes.
+const retiredRepositories = new Set([
+  "drivewise",
+  "studentski-denar",
+  "pulse-fitness-tracker",
+  "pametni-sistem-cakalnice",
+]);
+
 const categoryRules: Array<[string, RegExp]> = [
   ["AI", /\b(ai|artificial intelligence|machine learning|ml|llm|openai|gpt)\b/i],
   ["Finance", /\b(finance|fintech|trading|budget|portfolio|market)\b/i],
@@ -105,7 +113,7 @@ export async function getRepositories(): Promise<RepositoryResult> {
 
     const data = (await response.json()) as GitHubRepositoryResponse[];
     const repositories = data
-      .filter((repository) => !repository.fork && !repository.archived)
+      .filter((repository) => !repository.fork && !repository.archived && !retiredRepositories.has(repository.name.toLowerCase()))
       .map(mapRepository)
       .sort(
         (a, b) =>
