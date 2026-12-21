@@ -19,7 +19,7 @@ export type WorkText = {
 
 const captions: Partial<Record<WorkSlug, string>> = {
   "delohub-si": "Job search on the DeloHubSI homepage.",
-  wtfcode: "A repository overview from the project’s documentation.",
+  wtfcode: "A saved analysis of the RealWorld API in the local WTFCode example.",
   borza: "The public academy homepage in German.",
 };
 

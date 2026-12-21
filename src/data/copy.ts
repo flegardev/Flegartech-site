@@ -2,10 +2,10 @@ import type { Locale } from "./locales";
 
 export const copy = {
   en: {
-    title: "FlegarDev | Independent software development in Slovenia",
+    title: "Tini Flegar | Software Engineer in Slovenia",
     description: "Tini Flegar builds web applications, APIs and data-backed software. Explore six case studies or get in touch about a project.",
     location: "Slovenia, Europe",
-    role: "Independent software developer",
+    role: "Software Engineer",
     nav: [["work", "Projects"], ["services", "Services"], ["approach", "Approach"], ["about", "About"], ["contact", "Contact"]],
     primaryNav: "Primary navigation",
     mobileNav: "Mobile navigation",
@@ -50,7 +50,7 @@ export const copy = {
     ],
     about: "About",
     aboutTitle: "Tini Flegar",
-    aboutLead: "I’m an independent software developer based in Slovenia.",
+    aboutLead: "I’m a software engineer based in Slovenia.",
     aboutText: "My work connects user interfaces, application logic and databases. Recent projects have taken me from household access rules and private document storage to static code analysis and tested calculation modules.",
     aboutTechnologies: "I work with TypeScript, React, Next.js and Vue on the web, and with Laravel, FastAPI, PostgreSQL and Supabase behind it. I use browser tests and CI to make changes easier to review.",
     githubTitle: "Engineering on GitHub",
@@ -79,10 +79,10 @@ export const copy = {
     altBrand: "FlegarDev home",
   },
   sl: {
-    title: "FlegarDev | Samostojni razvoj programske opreme v Sloveniji",
+    title: "Tini Flegar | Inženir programske opreme iz Slovenije",
     description: "Tini Flegar razvija spletne aplikacije, programske vmesnike in rešitve s podatkovnimi zbirkami. Oglejte si šest projektov ali se oglasite z zamislijo.",
     location: "Slovenija, Evropa",
-    role: "Samostojni razvijalec programske opreme",
+    role: "Inženir programske opreme",
     nav: [["work", "Projekti"], ["services", "Storitve"], ["approach", "Pristop"], ["about", "O meni"], ["contact", "Stik"]],
     primaryNav: "Glavna navigacija",
     mobileNav: "Mobilna navigacija",
@@ -127,7 +127,7 @@ export const copy = {
     ],
     about: "O meni",
     aboutTitle: "Tini Flegar",
-    aboutLead: "Sem samostojni razvijalec programske opreme iz Slovenije.",
+    aboutLead: "Sem inženir programske opreme iz Slovenije.",
     aboutText: "Pri delu povezujem uporabniške vmesnike, aplikacijsko logiko in podatkovne zbirke. Med zadnjimi projekti so pravila dostopa za gospodinjstva, zasebna hramba dokumentov, statična analiza kode in preizkušeni moduli za izračune.",
     aboutTechnologies: "Na spletu delam s TypeScriptom, Reactom, Next.js in Vuejem, v zaledju pa z Laravelom, FastAPI, PostgreSQL in Supabase. Spremembe preverjam s preizkusi v brskalniku in samodejnimi preverjanji v CI.",
     githubTitle: "Razvoj na GitHubu",

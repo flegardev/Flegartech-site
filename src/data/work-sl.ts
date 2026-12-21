@@ -22,7 +22,7 @@ export const slWork = {
     decisions: ["Uvožena koda se obravnava kot nezaupanja vreden vhod brez namestitve odvisnosti ali zagona kode.", "Daljše analize tečejo prek trajne čakalne vrste z začasnim prevzemom opravila in omejenimi ponovitvami.", "Podatki za povezavo z zbirko in ključi GitHub App ostanejo na strežniku.", "Opravila obdeluje ločen nadzorovan proces."],
     architecture: ["Spletni vmesnik PHP", "Čakalna vrsta v PostgreSQL", "Nadzorovan izvajalec opravil", "Ločeni statični analizatorji"],
     imageAlt: "Vmesnik WTFCode s pregledom analiziranega repozitorija",
-    imageCaption: "Pregled projekta iz dokumentacije izvornega repozitorija.",
+    imageCaption: "Shranjena analiza vmesnika RealWorld API v lokalnem primeru WTFCode.",
   },
   borza: {
     summary: "Finančno izobraževanje z vajami odločanja in obvladovanja tveganja v simuliranem okolju.",
@@ -74,7 +74,7 @@ export const slWork = {
   "recepti": {
     "summary": "Družinska kuharska knjiga z recepti, fotografijami in predpomnilnikom za delo brez povezave.",
     "status": "Aplikacija PWA z orodjem Vite",
-    "verification": "Trenutna koda uporablja Vite. Obnovitev po izgubi povezave in pravice gospodinjstev še zahtevajo celovit preizkus.",
+    "verification": "V lokalnem preizkusu v Chromiumu smo po aktivaciji storitvenega delavca brez povezave znova odprli seznam in recept. Pravice gospodinjstev in sinhronizacija fotografij še niso preverjene.",
     "problem": "Recept mora biti pri roki tudi ob prekinitvi povezave.",
     "solution": "Aplikacija povezuje zbirko receptov, fotografije, prijavo in predpomnjenje v brskalniku.",
     "decisions": [
@@ -87,8 +87,8 @@ export const slWork = {
       "Service worker",
       "Supabase Auth"
     ],
-    "imageAlt": "Predogled prejšnje različice kuharske knjige",
-    "imageCaption": "Prejšnja različica pred prehodom na Vite."
+    "imageAlt": "Iskalnik, kategorije in fotografije receptov",
+    "imageCaption": "Kuharska knjiga v lokalnem okolju Vite v brskalniku Chromium."
   },
 } satisfies Record<string, WorkText>;
 

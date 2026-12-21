@@ -10,7 +10,7 @@ export const selectedWork: SelectedWork[] = [
     summary: "Evidence-backed repository maps that help developers understand unfamiliar code before changing it.",
     stack: ["PHP", "Node.js", "Tree-sitter", "PostgreSQL"],
     repository: "https://github.com/flegardev/WTFCode",
-    image: "/projects/wtfcode/product-overview.webp", imageAlt: "WTFCode repository analysis interface from its version-controlled product screenshot",
+    image: "/projects/wtfcode/public-example.png", imageAlt: "WTFCode showing the saved RealWorld API analysis and its evidence tabs",
     status: "Container pilot tested · hosted pilot pending", verification: "The December pilot candidate imported public repositories and verified worker processing, account export and deletion in CI. The hosted database is inactive, and hosted controls and residual high and critical image advisories still need review.",
     problem: "A developer entering an unfamiliar repository needs relationships and evidence, not confident guesses about how the system works.",
     solution: "A PHP application coordinates bounded static analyzers in isolated PHP and Node processes. Results become dependency graphs, route maps, security review leads and change-impact evidence.",
@@ -106,10 +106,10 @@ export const selectedWork: SelectedWork[] = [
       "Supabase Auth"
     ],
     "repository": "https://github.com/flegardev/Recepti",
-    "image": "/projects/recepti/audited-preview.webp",
+    "image": "/projects/recepti/vite-cookbook.png",
     "summary": "A household cookbook with recipes, photos and an offline cache.",
     "status": "Vite PWA",
-    "verification": "The current source uses Vite. Offline recovery and household access controls still need end-to-end verification.",
+    "verification": "In a local Chromium test of the Vite candidate, the index and a recipe reopened offline after the service worker took control. Household access and photo synchronization remain unverified.",
     "problem": "Home cooks need a recipe at the counter even when connectivity drops.",
     "solution": "The app combines a recipe collection with photo handling, authentication and a service worker.",
     "decisions": [
@@ -122,8 +122,8 @@ export const selectedWork: SelectedWork[] = [
       "Service worker",
       "Supabase Auth"
     ],
-    "imageAlt": "Earlier cookbook preview",
-    "imageCaption": "Earlier version, before the Vite rewrite."
+    "imageAlt": "Slovenian recipe search, category filters and recipe photographs",
+    "imageCaption": "The Vite cookbook running locally in Chromium."
   }
 ];
 export function findWork(slug: string) { return selectedWork.find((work) => work.slug === slug); }
