@@ -30,7 +30,7 @@ export const copy = {
     noResults: "No projects match that search.",
     noResultsHelp: "Try a project name or a technology such as TypeScript.",
     reset: "Reset filters",
-    categories: { household: "Household software", marketplace: "Marketplace", tools: "Developer tools", learning: "Learning & simulation", modules: "Domain engineering" },
+    categories: { household: "Household software", marketplace: "Marketplace", tools: "Developer tools", learning: "Learning & simulation", extensions: "Browser extensions" },
     services: "Services",
     servicesTitle: "What I can build with you.",
     servicesList: [
@@ -107,7 +107,7 @@ export const copy = {
     noResults: "Noben projekt ne ustreza iskanju.",
     noResultsHelp: "Poskusite z imenom projekta ali tehnologijo, na primer TypeScript.",
     reset: "Ponastavi filtre",
-    categories: { household: "Gospodinjstvo", marketplace: "Zaposlitveni portal", tools: "Razvojna orodja", learning: "Učenje in simulacije", modules: "Domenska logika" },
+    categories: { household: "Gospodinjstvo", marketplace: "Zaposlitveni portal", tools: "Razvojna orodja", learning: "Učenje in simulacije", extensions: "Razširitve brskalnika" },
     services: "Storitve",
     servicesTitle: "Pri čem vam lahko pomagam?",
     servicesList: [

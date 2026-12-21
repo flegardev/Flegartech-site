@@ -1,18 +1,7 @@
 import type { Category, WorkText } from "./work-content";
 
 export const slWork = {
-  recepti: {
-    summary: "Skupna kuharska knjiga za gospodinjstvo, ki predlaga jedi iz sestavin, ki jih imate doma.",
-    status: "Javni prikaz · preverjen dostop lastnika",
-    verification: "Drugega decembra 2026 so bili preverjeni javni vzorec, prijava lastnika prek Googla, brskanje po receptih in diagnostika. V ločeni zbirki Supabase so preizkusi potrdili zapisovanje znotraj gospodinjstva in zavrnitev dostopa zunanjim uporabnikom. Preverjanje osamitve zapisov in obnove v gostovanem preizkusnem okolju še čaka.",
-    problem: "Recepti, zaloge in nakupovalni seznami so pogosto na različnih mestih. Gospodinjstvo potrebuje skupen potek dela, pri katerem kuharska knjiga ostane zasebna.",
-    solution: "Aplikacija v Next.js povezuje iskanje receptov, ujemanje sestavin, preračun porcij in vodenje po korakih kuhanja. Javni prikaz uporablja vzorčne podatke in začasno stanje v brskalniku. Zasebni del uporablja Supabase Auth in PostgreSQL.",
-    decisions: ["Javni prikaz je ločen od zasebnih gospodinjskih podatkov.", "Lastništvo poleg aplikacije preverjajo pravila v PostgreSQL in transakcijske funkcije RPC.", "Pogled za kuhanje je prilagojen telefonu, delovanje brez povezave pa upošteva zasebnost."],
-    architecture: ["Vmesnik Next.js", "Supabase Auth", "PostgreSQL in RLS", "Zasebna hramba receptov"],
-    imageAlt: "Javni prikaz aplikacije Nana’s Recipes z vzorčno shrambo in predlogi receptov",
-    imageCaption: "Javni prikaz kuhinje z vzorčnimi podatki.",
-    demoLabel: "Preizkusite vzorčno kuhinjo",
-  },
+
   "delohub-si": {
     summary: "Slovenski zaposlitveni portal povezuje iskanje zaposlitev, prijave kandidatov in objavo delovnih mest.",
     status: "Preverjeno v CI · preizkus gostovanja še čaka",
@@ -47,27 +36,59 @@ export const slWork = {
     imageCaption: "Javna začetna stran akademije v nemščini.",
     demoLabel: "Odprite javno stran",
   },
-  drivewise: {
-    summary: "Jedro v TypeScriptu pretvori telemetrijo v dogodke med vožnjo in pregled izračunane ocene poti.",
-    status: "Računsko jedro in komponente",
-    verification: "Javni repozitorij vsebuje računsko jedro, komponente React in preizkuse. Zaslonski posnetek prikazuje dejanske komponente z vzorčnimi podatki. Celovit gostovani izdelek ni preverjen.",
-    problem: "Lokacijske podatke in podatke o gibanju je treba pretvoriti v razumljive ocene, preden jih lahko uporabimo v voznikovem vmesniku.",
-    solution: "Funkcije v TypeScriptu računajo razdaljo po Haversinovi formuli, zaznavajo dogodke in razčlenijo oceno vožnje. Sheme Zod preverjajo telemetrijo, komponente React pa prikažejo rezultate.",
-    decisions: ["Računsko jedro je neodvisno od Reacta.", "Pragovi so določeni v računski logiki.", "Ponovljivi vzorci omogočajo preverjanje izračunov."],
-    architecture: ["Vzorci telemetrije", "Sheme Zod", "Izračuni v TypeScriptu", "Komponente React"],
-    imageAlt: "Komponenti DriveWise z oceno in povzetkom vzorčne vožnje",
-    imageCaption: "Dejanske komponente, prikazane z vzorčnimi podatki.",
+  "avtonet-garage": {
+    "summary": "Shranjevanje avtomobilskih oglasov in primerjava cen skozi čas.",
+    "status": "Razširitev za Chrome",
+    "verification": "Repozitorij loči objavljeni paket od nadgradnje. Objava nadgradnje še ni potrjena.",
+    "problem": "Pri več shranjenih oglasih je spremembe cen težko opaziti.",
+    "solution": "Razširitev v brskalniku lokalno hrani oglase in zgodovino cen.",
+    "decisions": [
+      "Vsak oglas ima svojo zgodovino.",
+      "Shranjena cena je ločena od trenutne."
+    ],
+    "architecture": [
+      "Oglas",
+      "Razširitev",
+      "Lokalna garaža",
+      "Zgodovina cen"
+    ],
+    "imageAlt": "Shranjeni oglasi v razširitvi AvtoNetGaraža"
   },
-  pulse: {
-    summary: "Analiza vadbe s preglednimi formulami za oceno največje obremenitve, obseg vadbe in območja srčnega utripa.",
-    status: "Računsko jedro in komponente",
-    verification: "Javni repozitorij vsebuje izračune vadbe, komponente React in preizkuse. Zaslonski posnetek prikazuje dejanske komponente z vzorčnimi podatki. Celovit gostovani izdelek ni preverjen.",
-    problem: "Rezultati vadbe so uporabni, kadar so formule razumljive in se uporabljajo dosledno.",
-    solution: "Modul v TypeScriptu ocenjuje največjo obremenitev za eno ponovitev in pripravlja povzetke vadbe. Komponente in kavlji React prikazujejo rezultate, računska logika pa ostaja samostojna.",
-    decisions: ["Ocene po formulah Epleyja, Brzyckega in Lombardija so prikazane skupaj.", "Številčni vhodi se preverjajo pred izračunom.", "Preizkusi zajemajo robne primere in pričakovane rezultate."],
-    architecture: ["Podatki o vadbi", "Izračuni v TypeScriptu", "Komponente React", "Preizkusi v Vitestu"],
-    imageAlt: "Komponenti Pulse z oceno največje obremenitve in povzetkom vzorčne vadbe",
-    imageCaption: "Dejanske komponente, prikazane z vzorčnimi podatki.",
+  "youtube-focus": {
+    "summary": "Skrijte moteče elemente na YouTubu in časovno omejite ogled.",
+    "status": "Razširitev za Chrome",
+    "verification": "Repozitorij opisuje objavljeni paket. Novejše možnosti so del ločene nadgradnje.",
+    "problem": "Ogled enega videa se hitro spremeni v dolgotrajno brskanje.",
+    "solution": "Razširitev skrije izbrane elemente in začasno omeji ogled.",
+    "decisions": [
+      "Omejitev je časovno določena.",
+      "Nastavitve se shranijo lokalno."
+    ],
+    "architecture": [
+      "Nastavitve",
+      "Shramba razširitve",
+      "Prikaz strani"
+    ],
+    "imageAlt": "Začetna stran YouTuba brez motečih elementov"
+  },
+  "recepti": {
+    "summary": "Družinska kuharska knjiga z recepti, fotografijami in predpomnilnikom za delo brez povezave.",
+    "status": "Aplikacija PWA z orodjem Vite",
+    "verification": "Trenutna koda uporablja Vite. Obnovitev po izgubi povezave in pravice gospodinjstev še zahtevajo celovit preizkus.",
+    "problem": "Recept mora biti pri roki tudi ob prekinitvi povezave.",
+    "solution": "Aplikacija povezuje zbirko receptov, fotografije, prijavo in predpomnjenje v brskalniku.",
+    "decisions": [
+      "Zbirka receptov je del aplikacije.",
+      "Prijava je ločena od obdelave fotografij."
+    ],
+    "architecture": [
+      "Vite in TypeScript",
+      "Recepti",
+      "Service worker",
+      "Supabase Auth"
+    ],
+    "imageAlt": "Predogled prejšnje različice kuharske knjige",
+    "imageCaption": "Prejšnja različica pred prehodom na Vite."
   },
 } satisfies Record<string, WorkText>;
 
@@ -77,6 +98,6 @@ export const categoriesBySlug: Record<WorkSlug, Category> = {
   "delohub-si": "marketplace",
   wtfcode: "tools",
   borza: "learning",
-  drivewise: "modules",
-  pulse: "modules",
+  "avtonet-garage": "extensions",
+  "youtube-focus": "extensions",
 };

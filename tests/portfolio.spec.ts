@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import path from "node:path";
 
-const slugs = ["recepti", "delohub-si", "wtfcode", "borza", "drivewise", "pulse"];
+const slugs = ["wtfcode","avtonet-garage","delohub-si","borza","youtube-focus","recepti"];
 
 test("search, empty state and category reset work together", async ({ page }) => {
   await page.goto("/");
@@ -9,7 +9,7 @@ test("search, empty state and category reset work together", async ({ page }) =>
   await search.fill("no-such-project");
   await expect(page.getByRole("heading", { name: "No projects match that search." })).toBeVisible();
   await page.getByRole("button", { name: "Reset filters" }).click();
-  await page.getByRole("button", { name: "Domain engineering" }).click();
+  await page.getByRole("button", { name: "Browser extensions" }).click();
   await expect(page.getByRole("status")).toHaveText("2 projects");
   await expect(page.locator(".catalog-list a")).toHaveCount(2);
   await page.getByRole("button", { name: "All", exact: true }).click();

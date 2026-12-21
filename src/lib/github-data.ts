@@ -7,7 +7,7 @@ export type RepositoryMetadata = {
 export type RepositoryRelease = { tag: string; url: string; publishedAt: string };
 
 export const githubOwner = "flegardev";
-export const publicNames = ["Recepti", "DeloHubSI", "WTFCode", "Borza", "Drivewise", "Pulse-fitness-tracker"] as const;
+export const publicNames = ["WTFCode","Avtonet-garage","DeloHubSI","Borza","YouTube-focus","Recepti"] as const;
 export type RepositoryName = (typeof publicNames)[number];
 
 const allowed = new Set<string>(publicNames);
@@ -25,7 +25,7 @@ export function parsePublicRepositories(data: unknown): RepositoryMetadata[] {
   return data.flatMap((entry) => {
     const row = object(entry);
     const owner = object(row?.owner);
-    if (!row || row.private !== false || owner?.login !== githubOwner || typeof row.name !== "string" || !allowed.has(row.name)) return [];
+    if (!row || row.archived === true || row.private !== false || owner?.login !== githubOwner || typeof row.name !== "string" || !allowed.has(row.name)) return [];
     return [{
       name: row.name,
       language: typeof row.language === "string" ? row.language : null,

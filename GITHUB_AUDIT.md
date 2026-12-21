@@ -17,12 +17,12 @@ Authentication was verified with the GitHub CLI as `flegardev`, the public accou
 
 ## Recommended pins
 
-1. [Flegartech-site](https://github.com/flegardev/Flegartech-site) — the portfolio and shared evidence.
-2. [Recepti](https://github.com/flegardev/Recepti) — household permissions and a public sample.
-3. [DeloHubSI](https://github.com/flegardev/DeloHubSI) — a Slovenian marketplace with API and operations work.
-4. [WTFCode](https://github.com/flegardev/WTFCode) — queued static analysis and source-linked results.
-5. [Borza](https://github.com/flegardev/Borza) — a multilingual learning product with deterministic simulations.
-6. [Drivewise](https://github.com/flegardev/Drivewise) — typed telemetry and testable domain logic.
+1. [WTFCode](https://github.com/flegardev/WTFCode)
+2. [Avtonet-garage](https://github.com/flegardev/Avtonet-garage)
+3. [DeloHubSI](https://github.com/flegardev/DeloHubSI)
+4. [Borza](https://github.com/flegardev/Borza)
+5. [YouTube-focus](https://github.com/flegardev/YouTube-focus)
+6. [Recepti](https://github.com/flegardev/Recepti)
 
 The [repository improvement report](REPOSITORY_IMPROVEMENT_REPORT.md) records review links and current checks.
 

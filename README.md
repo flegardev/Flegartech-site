@@ -28,7 +28,7 @@ npm audit --omit=dev --audit-level=high
 
 Playwright starts the production build on localhost port 3105. Set `BASE_URL` to test an already running deployment. Coverage includes both languages, all case studies, seven layout widths, theme persistence, keyboard navigation, accessibility, images and metadata.
 
-The DriveWise and Pulse captures are reproducible with Chromium, the two repository checkouts as siblings of the portfolio, and their npm dependencies installed. Run `npx --yes --package=tsx tsx scripts/capture-components.mjs` from the portfolio root.
+The six case studies follow the same order in English and Slovenian. The cookbook screenshot predates the Vite rewrite.
 
 ## Brand and deployment
 

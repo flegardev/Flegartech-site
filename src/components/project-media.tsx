@@ -6,8 +6,8 @@ const sourceHeights: Record<string, number> = {
   "delohub-si": 960,
   wtfcode: 900,
   borza: 1000,
-  drivewise: 636,
-  pulse: 664,
+  "avtonet-garage": 900,
+  "youtube-focus": 900,
 };
 
 export function ProjectMedia({ project, sizes }: { project: Project; sizes: string }) {
