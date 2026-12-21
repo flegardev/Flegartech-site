@@ -122,7 +122,7 @@ export const posts: Post[] = [
       { type: "h2", text: "One number per question" },
       {
         type: "p",
-        text: "For each question there should be one number or state that answers it at a glance, with the supporting detail one click deeper. The DriveWise fleet view leads with a single safety score per driver. The trips, events and maps exist, but behind the score, not beside it.",
+        text: "For each question there should be one number or state that answers it at a glance, with the supporting detail one click deeper. For example, a driver dashboard could lead with a single safety score per driver and place trips, events, and maps behind that summary.",
       },
       { type: "h2", text: "Make stale data loud" },
       {
