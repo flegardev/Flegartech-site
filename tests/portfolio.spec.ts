@@ -6,11 +6,11 @@ test("search, empty state and category reset work together", async ({ page }) =>
   await page.getByRole("searchbox", { name: "Search selected projects" }).fill("no-such-project");
   await expect(page.getByRole("heading", { name: "No projects match that search." })).toBeVisible();
   await page.getByRole("button", { name: "Reset filters" }).click();
-  await page.getByRole("button", { name: "Typed domain engineering" }).click();
-  await expect(page.locator(".catalog-count")).toHaveText("2 projects");
-  await expect(page.locator(".catalog-list a")).toHaveCount(2);
+  await page.getByRole("button", { name: "Developer tools" }).click();
+  await expect(page.locator(".catalog-count")).toHaveText("1 project");
+  await expect(page.locator(".catalog-list a")).toHaveCount(1);
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(page.locator(".catalog-list a")).toHaveCount(6);
+  await expect(page.locator(".catalog-list a")).toHaveCount(4);
 });
 
 test("theme persists and mobile navigation closes on Escape", async ({ page }) => {
@@ -44,7 +44,7 @@ for (const width of [320, 390, 768, 1440]) {
   });
 }
 
-for (const slug of ["recepti", "delohub-si", "wtfcode", "borza", "drivewise", "pulse"]) {
+for (const slug of ["recepti", "delohub-si", "wtfcode", "borza"]) {
   test(`case study ${slug} has source, status and canonical metadata`, async ({ page }) => {
     const response = await page.goto("/work/" + slug);
     expect(response?.status()).toBe(200);
@@ -68,3 +68,10 @@ for (const colorScheme of ["light", "dark"] as const) {
     expect(violations).toEqual([]);
   });
 }
+
+test("retired projects do not appear in the selected catalog", async ({ page }) => {
+  await page.goto("/");
+  for (const slug of ["drivewise", "pulse", "studentski-denar", "smart-queue"]) {
+    await expect(page.locator('.catalog-list a[href="/work/' + slug + '"]')).toHaveCount(0);
+  }
+});
