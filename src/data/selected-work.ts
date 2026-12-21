@@ -1,22 +1,48 @@
 export type SelectedWork = {
   slug: string; name: string; category: string; summary: string; stack: string[];
-  repository: string; image?: string; imageAlt?: string; demo?: string;
+  repository: string; image?: string; imageAlt?: string; imageCaption?: string; demo?: string;
   demoLabel?: string; status: string; verification: string;
   problem: string; solution: string; decisions: string[]; architecture: string[];
 };
 export const selectedWork: SelectedWork[] = [
   {
-    slug: "recepti", name: "Nana’s Recipes", category: "Household software",
-    summary: "A shared cookbook that answers a practical question: what can we cook with what we have?",
-    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
-    repository: "https://github.com/flegardev/Recepti",
-    image: "/projects/recepti/audited-preview.webp", imageAlt: "Nana’s Recipes public kitchen demo, captured from the live application",
-    demo: "https://recepti-rho.vercel.app/preview", demoLabel: "Try the kitchen demo",
-    status: "Public demo · owner access verified", verification: "The public sample, Google owner sign-in, saved recipe browsing and owner diagnostics passed on 2 December 2026. A disposable Supabase suite verified shared-household writes and outsider denial. Hosted write isolation and recovery still require a staging rehearsal.",
-    problem: "Recipes, pantry ingredients and shopping lists usually live in separate places. A household needs a shared workflow without publishing its private cookbook.",
-    solution: "A Next.js application connects recipe browsing, ingredient matching, serving scaling and cooking steps. The public preview uses sample data and temporary browser state; the private product uses Supabase Auth and PostgreSQL.",
-    decisions: ["Keep the public demo isolated from private household records.", "Enforce ownership in PostgreSQL policies and transactional RPCs, in addition to application checks.", "Use a mobile cooking view and a privacy-conscious offline fallback."],
-    architecture: ["Next.js interface", "Supabase Auth", "PostgreSQL + RLS", "Private recipe storage"]
+    slug: "wtfcode", name: "WTFCode", category: "Developer tools",
+    summary: "Evidence-backed repository maps that help developers understand unfamiliar code before changing it.",
+    stack: ["PHP", "Node.js", "Tree-sitter", "PostgreSQL"],
+    repository: "https://github.com/flegardev/WTFCode",
+    image: "/projects/wtfcode/public-example.png", imageAlt: "WTFCode showing the saved RealWorld API analysis and its evidence tabs",
+    status: "Container pilot tested · hosted pilot pending", verification: "The December pilot candidate imported public repositories and verified worker processing, account export and deletion in CI. The hosted database is inactive, and hosted controls and residual high and critical image advisories still need review.",
+    problem: "A developer entering an unfamiliar repository needs relationships and evidence, not confident guesses about how the system works.",
+    solution: "A PHP application coordinates bounded static analyzers in isolated PHP and Node processes. Results become dependency graphs, route maps, security review leads and change-impact evidence.",
+    decisions: ["Treat imported repositories as untrusted: do not install dependencies or execute their code.", "Move long scans into durable jobs with lease tokens and bounded retries.", "Keep database credentials and GitHub App keys on the server.", "Use a separately supervised worker; a web request cannot provide a durable queue consumer."],
+    architecture: ["PHP web interface", "PostgreSQL job queue", "Supervised scan worker", "Isolated static analyzers"]
+  },
+  {
+    "slug": "avtonet-garage",
+    "name": "AvtoNetGaraža",
+    "category": "Browser extension",
+    "stack": [
+      "JavaScript",
+      "Chrome Storage"
+    ],
+    "repository": "https://github.com/flegardev/Avtonet-garage",
+    "image": "/projects/avtonet-garage/main-feature.webp",
+    "summary": "Save car listings and compare asking prices over time.",
+    "status": "Chrome extension",
+    "verification": "The repository documents a published package and a separate upgrade. Store rollout of the upgrade remains unverified.",
+    "problem": "A changed asking price is hard to spot across several saved listings.",
+    "solution": "The extension keeps saved listings and their price history in local browser storage.",
+    "decisions": [
+      "Keep a history for each listing.",
+      "Distinguish a saved price from the current asking price."
+    ],
+    "architecture": [
+      "Listing",
+      "Browser extension",
+      "Local garage",
+      "Price history"
+    ],
+    "imageAlt": "Saved vehicle listings in the garage extension"
   },
   {
     slug: "delohub-si", name: "DeloHubSI", category: "Marketplace software",
@@ -32,18 +58,6 @@ export const selectedWork: SelectedWork[] = [
     architecture: ["Vue frontend", "Laravel API + Sanctum", "PostgreSQL + private storage", "Redis + queue worker"]
   },
   {
-    slug: "wtfcode", name: "WTFCode", category: "Developer tools",
-    summary: "Evidence-backed repository maps that help developers understand unfamiliar code before changing it.",
-    stack: ["PHP", "Node.js", "Tree-sitter", "PostgreSQL"],
-    repository: "https://github.com/flegardev/WTFCode",
-    image: "/projects/wtfcode/product-overview.webp", imageAlt: "WTFCode repository analysis interface from its version-controlled product screenshot",
-    status: "Container pilot tested · hosted pilot pending", verification: "The December pilot candidate imported public repositories and verified worker processing, account export and deletion in CI. The hosted database is inactive, and hosted controls and residual high and critical image advisories still need review.",
-    problem: "A developer entering an unfamiliar repository needs relationships and evidence, not confident guesses about how the system works.",
-    solution: "A PHP application coordinates bounded static analyzers in isolated PHP and Node processes. Results become dependency graphs, route maps, security review leads and change-impact evidence.",
-    decisions: ["Treat imported repositories as untrusted: do not install dependencies or execute their code.", "Move long scans into durable jobs with lease tokens and bounded retries.", "Keep database credentials and GitHub App keys on the server.", "Use a separately supervised worker; a web request cannot provide a durable queue consumer."],
-    architecture: ["PHP web interface", "PostgreSQL job queue", "Supervised scan worker", "Isolated static analyzers"]
-  },
-  {
     slug: "borza", name: "Borza Academy", category: "Learning & simulation",
     summary: "Finance education built around decisions, risk, and practice before real money is involved.",
     stack: ["Next.js", "FastAPI", "SQLAlchemy", "PostgreSQL"],
@@ -57,26 +71,59 @@ export const selectedWork: SelectedWork[] = [
     architecture: ["Next.js on Vercel", "FastAPI on Render", "SQLAlchemy + Alembic", "Supabase PostgreSQL"]
   },
   {
-    slug: "drivewise", name: "DriveWise", category: "Typed domain engineering",
-    summary: "A transparent TypeScript core for turning telemetry samples into driving-event and trip-score summaries.",
-    stack: ["TypeScript", "React", "Zod", "Vitest"],
-    repository: "https://github.com/flegardev/Drivewise",
-    status: "Engine & UI components", verification: "The accessible repository contains the calculation engine, React components and tests. It does not contain the previously described NestJS monorepo or a complete deployed dashboard.",
-    problem: "Raw location and motion samples need understandable scoring rules before they can support a useful driver-facing interface.",
-    solution: "Pure TypeScript functions calculate Haversine distance, detect driving events and produce score breakdowns. Zod schemas define telemetry boundaries, and React components present the summaries.",
-    decisions: ["Keep the calculation core independent from React.", "Make thresholds explicit instead of hiding them in UI code.", "Use deterministic fixtures to check physical calculations.", "Describe this repository as an engine and components, not an operating fleet platform."],
-    architecture: ["Telemetry samples", "Zod schema boundary", "TypeScript calculations", "React summary components"]
+    "slug": "youtube-focus",
+    "name": "YouTube Focus",
+    "category": "Browser extension",
+    "stack": [
+      "JavaScript",
+      "Chrome Extensions"
+    ],
+    "repository": "https://github.com/flegardev/YouTube-focus",
+    "image": "/projects/youtube-focus/focused-home.webp",
+    "summary": "Hide distractions on YouTube and set a timed viewing limit.",
+    "status": "Chrome extension",
+    "verification": "The repository documents a released package. The newer controls are separate from that release.",
+    "problem": "A quick visit for one video can turn into an open-ended browsing session.",
+    "solution": "Browser controls hide selected distractions and apply a timed soft lock.",
+    "decisions": [
+      "Keep the lock temporary.",
+      "Store viewing preferences locally."
+    ],
+    "architecture": [
+      "Preferences",
+      "Extension storage",
+      "Page controls"
+    ],
+    "imageAlt": "YouTube homepage with distractions hidden"
   },
   {
-    slug: "pulse", name: "Pulse", category: "Typed domain engineering",
-    summary: "Workout analytics with explicit formulas for estimated strength, training volume and heart-rate zones.",
-    stack: ["TypeScript", "React", "Vitest"],
-    repository: "https://github.com/flegardev/Pulse-fitness-tracker",
-    status: "Engine & UI components", verification: "The accessible repository contains workout calculations, React components and tests. A complete hosted fitness tracker has not been verified.",
-    problem: "Training numbers are useful only when the formulas behind them are clear and consistently applied.",
-    solution: "A TypeScript analytics module implements one-repetition maximum estimates and workout summaries. Small React components and hooks present calculations without coupling the math to an entire application.",
-    decisions: ["Compare Epley, Brzycki and Lombardi estimates rather than presenting one formula as ground truth.", "Validate numerical inputs at the calculation boundary.", "Keep tests focused on edge cases and expected calculations."],
-    architecture: ["Workout inputs", "TypeScript analytics", "React components", "Vitest regression tests"]
+    "slug": "recepti",
+    "name": "Nana’s Recipes",
+    "category": "Household software",
+    "stack": [
+      "Vite",
+      "TypeScript",
+      "Supabase Auth"
+    ],
+    "repository": "https://github.com/flegardev/Recepti",
+    "image": "/projects/recepti/vite-cookbook.png",
+    "summary": "A household cookbook with recipes, photos and an offline cache.",
+    "status": "Vite PWA",
+    "verification": "In a local Chromium test of the Vite candidate, the index and a recipe reopened offline after the service worker took control. Household access and photo synchronization remain unverified.",
+    "problem": "Home cooks need a recipe at the counter even when connectivity drops.",
+    "solution": "The app combines a recipe collection with photo handling, authentication and a service worker.",
+    "decisions": [
+      "Ship a recipe collection with the app.",
+      "Separate sign-in from photo handling."
+    ],
+    "architecture": [
+      "Vite + TypeScript",
+      "Recipe data",
+      "Service worker",
+      "Supabase Auth"
+    ],
+    "imageAlt": "Slovenian recipe search, category filters and recipe photographs",
+    "imageCaption": "The Vite cookbook running locally in Chromium."
   }
 ];
 export function findWork(slug: string) { return selectedWork.find((work) => work.slug === slug); }
