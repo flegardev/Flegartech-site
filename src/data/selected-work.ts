@@ -56,27 +56,5 @@ export const selectedWork: SelectedWork[] = [
     decisions: ["Keep authored learning material in version-controlled content.", "Score process and risk discipline separately from profit and loss.", "Separate public learning/demo flows from authenticated learner records.", "Use database migrations; never create or drop production tables during application startup."],
     architecture: ["Next.js on Vercel", "FastAPI on Render", "SQLAlchemy + Alembic", "Supabase PostgreSQL"]
   },
-  {
-    slug: "drivewise", name: "DriveWise", category: "Typed domain engineering",
-    summary: "A transparent TypeScript core for turning telemetry samples into driving-event and trip-score summaries.",
-    stack: ["TypeScript", "React", "Zod", "Vitest"],
-    repository: "https://github.com/flegardev/Drivewise",
-    status: "Engine & UI components", verification: "The accessible repository contains the calculation engine, React components and tests. It does not contain the previously described NestJS monorepo or a complete deployed dashboard.",
-    problem: "Raw location and motion samples need understandable scoring rules before they can support a useful driver-facing interface.",
-    solution: "Pure TypeScript functions calculate Haversine distance, detect driving events and produce score breakdowns. Zod schemas define telemetry boundaries, and React components present the summaries.",
-    decisions: ["Keep the calculation core independent from React.", "Make thresholds explicit instead of hiding them in UI code.", "Use deterministic fixtures to check physical calculations.", "Describe this repository as an engine and components, not an operating fleet platform."],
-    architecture: ["Telemetry samples", "Zod schema boundary", "TypeScript calculations", "React summary components"]
-  },
-  {
-    slug: "pulse", name: "Pulse", category: "Typed domain engineering",
-    summary: "Workout analytics with explicit formulas for estimated strength, training volume and heart-rate zones.",
-    stack: ["TypeScript", "React", "Vitest"],
-    repository: "https://github.com/flegardev/Pulse-fitness-tracker",
-    status: "Engine & UI components", verification: "The accessible repository contains workout calculations, React components and tests. A complete hosted fitness tracker has not been verified.",
-    problem: "Training numbers are useful only when the formulas behind them are clear and consistently applied.",
-    solution: "A TypeScript analytics module implements one-repetition maximum estimates and workout summaries. Small React components and hooks present calculations without coupling the math to an entire application.",
-    decisions: ["Compare Epley, Brzycki and Lombardi estimates rather than presenting one formula as ground truth.", "Validate numerical inputs at the calculation boundary.", "Keep tests focused on edge cases and expected calculations."],
-    architecture: ["Workout inputs", "TypeScript analytics", "React components", "Vitest regression tests"]
-  }
 ];
 export function findWork(slug: string) { return selectedWork.find((work) => work.slug === slug); }
